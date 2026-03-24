@@ -434,7 +434,7 @@
             transition: all 0.3s ease;
         }
         
-        .main-button#helpBtn, .main-button#sudarBtn {
+        .main-button#helpBtn, .main-button#hawkBtn {
             background: linear-gradient(145deg, #2ecc71, #27ae60);
         }
         
@@ -445,7 +445,7 @@
             opacity: 0.7;
         }
         
-        .main-button#helpBtn:hover:not(:disabled), .main-button#sudarBtn:hover:not(:disabled) {
+        .main-button#helpBtn:hover:not(:disabled), .main-button#hawkBtn:hover:not(:disabled) {
             background: linear-gradient(145deg, #2ee585, #2ecc71);
         }
         .main-button:hover:not(:disabled) {
@@ -665,7 +665,7 @@
                     <h3>Abilities & Progression</h3>
                     <ul>
                         <li><strong>HELP System:</strong> Calls in friendly Missile Trucks or Fighter Jets to assist you in clearing the screen.</li>
-                        <li><strong>SUDAR:</strong> Advanced targeting backup. Unlocks in Cannon Mode at Level 7.</li>
+                        <li><strong>HAWK:</strong> Screen-clear defense fighter jet. Unlocks in Cannon Mode at Level 5.</li>
                         <li><strong>Boosters:</strong> Reach <strong>Level 8</strong> to unlock the <strong>Double Cannon</strong> and <strong>Twin Sniper</strong> upgrades in the Settings menu!</li>
                         <li><strong>Rainy Mode:</strong> Survive Level 10 in both Cannon and Sniper modes to unlock a special dynamic weather mode!</li>
                     </ul>
@@ -810,7 +810,7 @@
         <!-- In-Game Controls -->
         <div id="gameControls" class="game-controls" style="display: none;">
             <button id="helpBtn" class="main-button">HELP</button>
-            <button id="sudarBtn" class="main-button">SUDAR</button>
+            <button id="hawkBtn" class="main-button">HAWK</button>
             <button id="pauseGameBtn">Pause</button>
             <button id="settingsBtn" style="display: none;">
                 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19.479,10.092c-0.262-0.58-0.664-1.083-1.179-1.487c-0.515-0.402-1.124-0.687-1.797-0.835 c-0.671-0.148-1.373-0.153-2.043,0.003c-0.67,0.156-1.293,0.475-1.822,0.922C12.11,9.14,11.5,9.5,10.92,9.5 c-0.58,0-1.21-0.36-1.737-0.797c-0.529-0.447-1.152-0.766-1.822-0.922c-0.67-0.156-1.372-0.15-2.043-0.003 c-0.673,0.148-1.282,0.434-1.797,0.835c-0.515,0.404-0.917,0.908-1.179,1.487c-0.262,0.58-0.38,1.21-0.33,1.84 c0.05,0.63,0.28,1.23,0.65,1.74c0.37,0.51,0.88,0.91,1.48,1.17c0.6,0.26,1.24,0.38,1.88,0.33c0.64-0.05,1.25-0.28,1.76-0.65 c0.51-0.37,0.91-0.88,1.17-1.48c0.26-0.6,0.5-1.28,1.28-1.28c0.78,0,1.02,0.68,1.28,1.28c0.26,0.6,0.66,1.11,1.17,1.48 c0.51,0.37,1.12,0.6,1.76,0.65c0.64,0.05,1.28-0.07,1.88-0.33c0.6-0.26,1.11-0.66,1.48-1.17c0.37-0.51,0.6-1.11,0.65-1.74 C19.859,11.302,19.741,10.672,19.479,10.092z M12,15c-1.657,0-3-1.343-3-3s1.343-3,3-3s3,1.343,3,3S13.657,15,12,15z"/></svg>
@@ -862,7 +862,7 @@
                 const exitGameBtn = document.getElementById('exitGameBtn');
                 const exitToMenuFromGameOverBtn = document.getElementById('exitToMenuFromGameOverBtn');
                 const helpBtn = document.getElementById('helpBtn');
-                const sudarBtn = document.getElementById('sudarBtn');
+                const hawkBtn = document.getElementById('hawkBtn');
                 const myAccountBtn = document.getElementById('myAccountBtn');
                 const closeAccountBtn = document.getElementById('closeAccountBtn');
                 const aboutGameBtn = document.getElementById('aboutGameBtn');
@@ -1438,11 +1438,11 @@
                 exitGameBtn.addEventListener('click', () => { returnToMainMenu(); });
                 exitToMenuFromGameOverBtn.addEventListener('click', () => { returnToMainMenu(); playSound('click'); });
                 helpBtn.addEventListener('click', () => { if (gameState === 'playing' && !helpBtn.disabled) triggerEmergencyHelp(); });
-                sudarBtn.addEventListener('click', () => { if (gameState === 'playing' && !sudarBtn.disabled) triggerSudarSystem(); });
+                hawkBtn.addEventListener('click', () => { if (gameState === 'playing' && !hawkBtn.disabled) triggerHawkSystem(); });
                 
                 // --- Menu Selection Listeners ---
                 document.querySelectorAll('.selection-button').forEach(button => {
-                    if(button.id === 'lvlDecBtn' || button.id === 'lvlIncBtn' || button.id === 'copyCodeBtn') return;
+                    if(button.id === 'lvlDecBtn' || button.id === 'lvlIncBtn' || button.id === 'copyCodeBtn' || button.id === 'mainMenuCopyCodeBtn') return;
                     button.addEventListener('click', () => {
                         const selectionType = button.dataset.selection;
                         document.querySelectorAll(`.selection-button[data-selection="${selectionType}"]`).forEach(btn => btn.classList.remove('active'));
@@ -1550,12 +1550,12 @@
                     
                     if (isSniperMode) {
                         helpBtn.style.display = 'inline-block';
-                        sudarBtn.style.display = 'none';
+                        hawkBtn.style.display = 'none';
                         cannonBoosterOption.style.display = 'none';
                         twinSniperOption.style.display = (wave > 7) ? 'block' : 'none';
                     } else { // Cannon Mode
                         helpBtn.style.display = 'inline-block';
-                        sudarBtn.style.display = (wave >= 7) ? 'inline-block' : 'none';
+                        hawkBtn.style.display = (wave >= 5) ? 'inline-block' : 'none';
                         cannonBoosterOption.style.display = (wave > 7) ? 'block' : 'none';
                         twinSniperOption.style.display = 'none';
                     }
@@ -1571,6 +1571,7 @@
                     
                     updateControlButtonsVisibility();
                     updateHelpButtonState();
+                    hawkBtn.disabled = false; // Reset HAWK readiness
                     
                     mainMenu.classList.remove('visible');
                     gameOverScreen.classList.remove('visible');
@@ -1683,8 +1684,14 @@
                 function waveComplete() {
                     gameState = 'waveComplete';
                     
-                    // Unlock options after precisely clearing Level 7 for BOTH modes
-                    if (wave === 7) {
+                    // Unlock options after clearing specific levels
+                    if (wave === 4 && !isSniperMode) {
+                        const unlockTitle = document.querySelector('#twinSniperUnlockScreen h1');
+                        const unlockDesc = document.querySelector('#twinSniperUnlockScreen p');
+                        unlockTitle.textContent = "HAWK System Unlocked!";
+                        unlockDesc.textContent = "You can now call in HAWK for a massive screen-clear in Cannon Mode!";
+                        twinSniperUnlockScreen.classList.add('visible');
+                    } else if (wave === 7) {
                         const unlockTitle = document.querySelector('#twinSniperUnlockScreen h1');
                         const unlockDesc = document.querySelector('#twinSniperUnlockScreen p');
                         
@@ -1717,7 +1724,7 @@
                         }, 2000);
                     }
                     
-                    sudarBtn.disabled = false;
+                    hawkBtn.disabled = false; // Reset HAWK system for the next wave
                 }
                 
                 function nextWave() {
@@ -1828,11 +1835,12 @@
                     stopBattlefieldAtmosphere();
                 }
                 
-                // --- Help/Sudar Triggers ---
+                // --- Help/HAWK Triggers ---
                 function triggerEmergencyHelp() {
                     if (helpUsesAvailable <= 0) return;
                     helpUsesAvailable--;
                     
+                    // Both modes now use the precise Missile Trucks!
                     const roadHeight = canvas.height * 0.12;
                     const roadY = canvas.height - roadHeight / 2;
                     if (!helpEntities.some(h => h.direction === 1 && h instanceof MissileTruck)) {
@@ -1844,17 +1852,12 @@
                     
                     updateHelpButtonState();
                 }
-                function triggerSudarSystem() {
-                    sudarBtn.disabled = true;
-                    
-                    const roadHeight = canvas.height * 0.12;
-                    const roadY = canvas.height - roadHeight / 2;
-                    if (!helpEntities.some(h => h.direction === 1 && h instanceof MissileTruck)) {
-                        helpEntities.push(new MissileTruck(-100, roadY, 'right'));
-                    }
-                    if (!helpEntities.some(h => h.direction === -1 && h instanceof MissileTruck)) {
-                        helpEntities.push(new MissileTruck(canvas.width + 100, roadY, 'left'));
-                    }
+                function triggerHawkSystem() {
+                    hawkBtn.disabled = true;
+                    // Deploy 2 Fighter Jets for the screen clear
+                    helpEntities.push(new FriendlyFighterJet(-200, canvas.height * 0.15, 1, true));
+                    helpEntities.push(new FriendlyFighterJet(canvas.width + 200, canvas.height * 0.25, -1, true));
+                    playSound('jet');
                 }
                 
                 // --- Audio ---
@@ -2655,7 +2658,7 @@
                     }
                 }
                 
-                // --- CLASS: Missile Truck (Sniper HELP & SUDAR) ---
+                // --- CLASS: Missile Truck (Sniper HELP) ---
                 class MissileTruck {
                     constructor(x, y, direction) {
                         this.x = x;
@@ -2907,6 +2910,114 @@
                     }
                 }
                 
+                // --- CLASS: Friendly Fighter Jet (Cannon HELP & HAWK) ---
+                class FriendlyFighterJet {
+                    constructor(x, y, direction, isHawk = false) {
+                        this.x = x;
+                        this.y = y;
+                        this.direction = direction; // 1 for right, -1 for left
+                        this.speed = isHawk ? 7 : 5; // Reduced speed for better visuals and extended firing time
+                        this.isHawk = isHawk;
+                        this.isDestroyed = false;
+                        this.missiles = [];
+                        this.lastFireTime = 0;
+                        this.fireRate = isHawk ? 120 : 300; // HAWK fires incredibly fast
+                        this.missilesFired = 0;
+                        this.maxHawkMissiles = 10; // Exactly 10 missiles per jet maximum
+                    }
+                    update() {
+                        this.x += this.speed * this.direction;
+                        
+                        if (Date.now() - this.lastFireTime > this.fireRate) {
+                            if (drones.length > 0) {
+                                if (this.isHawk) {
+                                    // HAWK: Fire up to 10 missiles perfectly distributed to unique drones
+                                    if (this.missilesFired < this.maxHawkMissiles) {
+                                        // Filter out drones that already have a missile locked onto them!
+                                        let validTargets = drones.filter(d => !d.targetedByHawk);
+                                        
+                                        if (validTargets.length > 0) {
+                                            // Find the closest valid untargeted drone
+                                            let bestTarget = validTargets[0];
+                                            let minDist = Infinity;
+                                            for(let d of validTargets) {
+                                                let dist = Math.hypot(d.x - this.x, d.y - this.y);
+                                                if(dist < minDist) { minDist = dist; bestTarget = d; }
+                                            }
+                                            
+                                            if (bestTarget) {
+                                                // PERFECT TRACKING: Lock this drone so no other missile targets it!
+                                                bestTarget.targetedByHawk = true; 
+                                                
+                                                let spawnAngle = (this.direction === 1 ? Math.PI/4 : 3*Math.PI/4) + (Math.random() - 0.5) * 0.4;
+                                                this.missiles.push(new AirToGroundMissile(this.x, this.y, bestTarget, true, spawnAngle));
+                                                
+                                                this.missilesFired++;
+                                                this.lastFireTime = Date.now();
+                                                playSound('missile');
+                                            }
+                                        }
+                                    }
+                                } else {
+                                    // Normal Cannon HELP Logic: Target closest drone in front
+                                    let bestTarget = null;
+                                    let minDist = Infinity;
+                                    for (let d of drones) {
+                                        if ((this.direction === 1 && d.x > this.x) || (this.direction === -1 && d.x < this.x)) {
+                                            let dist = Math.hypot(d.x - this.x, d.y - this.y);
+                                            if (dist < minDist) {
+                                                minDist = dist;
+                                                bestTarget = d;
+                                            }
+                                        }
+                                    }
+                                    if (!bestTarget) bestTarget = drones[Math.floor(Math.random() * drones.length)]; 
+                                    
+                                    if (bestTarget) {
+                                        let spawnAngle = this.direction === 1 ? Math.PI/4 : 3*Math.PI/4;
+                                        this.missiles.push(new AirToGroundMissile(this.x, this.y, bestTarget, true, spawnAngle));
+                                        this.lastFireTime = Date.now();
+                                        playSound('missile');
+                                    }
+                                }
+                            }
+                        }
+                        
+                        this.missiles = this.missiles.filter(m => !m.update());
+                        const isOffscreen = (this.direction === 1 && this.x > canvas.width + 300) || (this.direction === -1 && this.x < -300);
+                        return isOffscreen && this.missiles.length === 0;
+                    }
+                    draw() {
+                        ctx.save();
+                        ctx.translate(this.x, this.y);
+                        // Visually reduced the size of fighter jets so they fit the screen better
+                        ctx.scale(this.direction * (this.isHawk ? 0.85 : 0.65), (this.isHawk ? 0.85 : 0.65)); 
+                        
+                        ctx.fillStyle = '#ecf0f1';
+                        ctx.beginPath();
+                        ctx.moveTo(30, 0);
+                        ctx.lineTo(-15, -8);
+                        ctx.lineTo(-25, -5);
+                        ctx.lineTo(-25, 5);
+                        ctx.lineTo(-15, 8);
+                        ctx.closePath();
+                        ctx.fill();
+                        
+                        ctx.fillStyle = this.isHawk ? '#e74c3c' : '#3498db'; // Red accent for HAWK
+                        ctx.beginPath(); ctx.moveTo(5, 0); ctx.lineTo(-15, -25); ctx.lineTo(-25, -25); ctx.lineTo(-10, 0); ctx.fill();
+                        ctx.beginPath(); ctx.moveTo(5, 0); ctx.lineTo(-15, 25); ctx.lineTo(-25, 25); ctx.lineTo(-10, 0); ctx.fill();
+                        
+                        ctx.fillStyle = this.isHawk ? '#c0392b' : '#2980b9';
+                        ctx.beginPath(); ctx.moveTo(-15, 0); ctx.lineTo(-25, -12); ctx.lineTo(-30, -12); ctx.lineTo(-25, 0); ctx.fill();
+                        // Cockpit
+                        ctx.fillStyle = '#f1c40f';
+                        ctx.beginPath(); ctx.ellipse(10, 0, 8, 3, 0, 0, Math.PI * 2); ctx.fill();
+                        ctx.restore();
+                        
+                        this.missiles.forEach(m => m.draw());
+                    }
+                }
+                
                 // --- Drone Class (Cannon Mode) ---
                 class Drone {
                     constructor() {
@@ -2919,6 +3030,9 @@
                         this.rotationSpeed = Math.random() * 0.05 - 0.025;
                         this.collisionRadius = this.size;
                         this.vx = (Math.random() - 0.5) * 2; 
+                        
+                        // NEW: System for HAWK targeting to prevent wasted missiles!
+                        this.targetedByHawk = false;
                         
                         // NEW: HP scaling with waves
                         this.maxHp = wave > 3 ? (Math.random() > 0.7 ? (Math.random() > 0.5 ? 3 : 2) : 1) : 1;
@@ -3439,6 +3553,7 @@
                                 validTargets.push(...drones);
                             }
 
+                            // If original target is gone, fallback to another alive target
                             if (!validTargets.includes(this.target)) {
                                 if (validTargets.length === 0) {
                                     explosions.push(new Explosion(this.x, this.y, 0.5)); // Smart Abort
